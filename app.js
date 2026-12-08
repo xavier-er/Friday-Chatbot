@@ -55,118 +55,157 @@ btn.addEventListener("click", () => {
     recognition.start();
 });
 
+
+async function openDesktopApp(appName) {
+    try {
+        const response = await fetch(
+            "http://127.0.0.1:3001/api/open-app",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ appName })
+            }
+        );
+
+        const result = await response.json();
+
+        if (response.ok && result.success) {
+    speak(`Opening ${appName}`);
+    content.textContent = `Opening ${appName}...`;
+} else {
+    throw new Error(result.message || "Application launch failed");
+}
+
+    } catch (error) {
+        console.error(error);
+        content.textContent = "Desktop service error";
+        speak("Desktop service is not running.");
+    }
+}
+
+
 // Command Handling 
+
 function takeCommand(message) {
-    if (message.includes('hey') || message.includes('hello')) {
+
+    // GREETING
+    if (message.includes("hey") || message.includes("hello")) {
         speak("Hello Sir, How May I Help You?");
+
+    // WEBSITE COMMANDS
     } else if (message.includes("open google")) {
-        window.open("https://google.com","_blank");
-        speak("Opening Google...");
+        window.open("https://google.com", "_blank");
+        speak("Opening Google");
+
     } else if (message.includes("open microsoft edge")) {
-        window.open("https://edge.microsoft.com","_blank");
-        speak("Opening Microsoft Edge...");
-    }else if (message.includes("open gmail")) {
-        window.open("https://mail.google.com/mail/u/0/?tab=rm&ogbl","_blank");
-        speak("Opening gmail...");
+        window.open("https://edge.microsoft.com", "_blank");
+        speak("Opening Microsoft Edge");
+
+    } else if (message.includes("open gmail")) {
+        window.open("https://mail.google.com", "_blank");
+        speak("Opening Gmail");
+
     } else if (message.includes("open youtube")) {
-        window.open("https://youtube.com","_blank");
-        speak("Opening Youtube...");
+        window.open("https://youtube.com", "_blank");
+        speak("Opening YouTube");
+
     } else if (message.includes("open whatsapp web")) {
-        window.open("https://web.whatsapp.com","_blank");
-        speak("Opening WhatsAppweb...");
-    } else if (message.includes("open Aadhar")) {
-        window.open("https://uidai.gov.in/hi","_blank");
-        speak("Opening Aadhar Website...");      
-    } else if (message.includes("open Movie Website")) {
-        window.open("https://www.1tamilmv.ceo/","_blank");
-        speak("Opening Movie Website..."); 
+        window.open("https://web.whatsapp.com", "_blank");
+        speak("Opening WhatsApp Web");
+
+    } else if (message.includes("open aadhar")) {
+        window.open("https://uidai.gov.in/", "_blank");
+        speak("Opening Aadhar Website");
+
     } else if (message.includes("open instagram")) {
-        window.open("https://instagram.com","_blank");
-        speak("Opening Instagram...");
-    } else if (message.includes('what is') || message.includes('who is') || message.includes('what are')) {
-        window.open(`https://www.google.com/search?q=${message.replace(/ /g,"+")}`,"_blank");
-        const finalText = "This is what i found on the internet regarding " + message;
-        speak(finalText);
-    } else if (message.includes('wikipedia')) {
-        window.open(`https://en.wikipedia.org/wiki/${message.replace("wikipedia","").trim()}`);
-        const finalText = "This is what I found on wikipedia regarding " + message;
-        speak(finalText);
-    } else if (message.includes('time')) {
-        const time = new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
-        const finalText = "The current time is " + time;
-        speak(finalText);
-    } else if (message.includes('date')) {
-        const date = new Date().toLocaleString(undefined, {month: "short", day: "numeric" });
-        const finalText = "Today's date is " + date;
-        speak(finalText);
-    } else if  (message.includes('file explorer')) {
-        window.open('file explorer:///');
-        const finalText = "Opening file explorer";
-        speak(finalText);
-    } else if  (message.includes('Linkedin')) {
-        window.open('linkedin:///');
-        const finalText = "Opening Linkedin";
-        speak(finalText);
-    } else if  (message.includes('open whatsapp')) {
-        window.open('whatsapp:///');
-        const finalText = "Opening Whatsapp";
-        speak(finalText);
-    } else if  (message.includes('visual studio code')) {
-        window.open('visual studio code:///');
-        const finalText = "Opening Visual Studio Code";
-        speak(finalText);
-    } else if  (message.includes('MS Word')) {
-        window.open('ms-word:///');
-        const finalText = "Opening Word";
-        speak(finalText);
-    } else if  (message.includes('MS Excel')) {
-        window.open('ms-excel:///');
-        const finalText = "Opening Excel";
-        speak(finalText);
-    } else if  (message.includes('MS PowerPoint')) {
-        window.open('ms-powerpoint:///');
-        const finalText = "Opening PowerPoint";
-        speak(finalText);
-    } else if  (message.includes('notepad')) {
-        window.open('notepad:///');
-        const finalText = "Opening Notepad";
-        speak(finalText);
-    } else if  (message.includes('microsoft store')) {
-        window.open('microsoft store system:///');
-        const finalText = "Opening Microsoft Store";
-        speak(finalText);
-    } else if  (message.includes('Notes')) {
-        window.open('sticky notes:///');
-        const finalText = "Opening Notes";
-        speak(finalText);
-    } else if  (message.includes('outlook')) {
-        window.open('outlook:///');
-        const finalText = "Opening Outlook";
-        speak(finalText);
-    } else if  (message.includes('paint')) {
-        window.open('paint:///');
-        const finalText = "Opening Paint";
-        speak(finalText);
-    } else if  (message.includes('cmd')) {
-        window.open('terminal:///');
-        const finalText = "Opening terminal";
-        speak(finalText);
-    } else if  (message.includes('camera')) {
-        window.open('camera:///');
-        const finalText = "Opening Camera";
-        speak(finalText);
-    } else if  (message.includes('copilot')) {
-        window.open('copilot:///');
-        const finalText = "Opening Copilot";
-        speak(finalText);
-    
-    } else if  (message.includes('calculator')) {
-        window.open('calculator:///');
-        const finalText = "Opening Calculator";
-        speak(finalText);
+        window.open("https://instagram.com", "_blank");
+        speak("Opening Instagram");
+
+    } else if (message.includes("open linkedin")) {
+        window.open("https://linkedin.com", "_blank");
+        speak("Opening LinkedIn");
+
+    } else if (message.includes("open wikipedia")) {
+        const search = message.replace("open wikipedia", "").trim();
+
+        window.open(
+            `https://en.wikipedia.org/wiki/${encodeURIComponent(search)}`,
+            "_blank"
+        );
+
+        speak("Opening Wikipedia");
+
+    // WINDOWS DESKTOP APPLICATION COMMANDS
+    } else if (message.includes("open excel")) {
+        openDesktopApp("excel");
+
+    } else if (message.includes("open word")) {
+        openDesktopApp("word");
+
+    } else if (message.includes("open powerpoint")) {
+        openDesktopApp("powerpoint");
+
+    } else if (message.includes("open notepad")) {
+        openDesktopApp("notepad");
+
+    } else if (
+        message.includes("open file explorer") ||
+        message.includes("open explorer")
+    ) {
+        openDesktopApp("explorer");
+
+    } else if (message.includes("open calculator")) {
+        openDesktopApp("calculator");
+
+    } else if (message.includes("open paint")) {
+        openDesktopApp("paint");
+
+    } else if (
+        message.includes("open visual studio code") ||
+        message.includes("open vscode")
+    ) {
+        openDesktopApp("vscode");
+
+    // SYSTEM INFORMATION
+    } else if (message.includes("time")) {
+        const time = new Date().toLocaleTimeString([], {
+            hour: "2-digit",
+            minute: "2-digit"
+        });
+
+        speak("The current time is " + time);
+
+    } else if (message.includes("date")) {
+        const date = new Date().toLocaleDateString([], {
+            month: "short",
+            day: "numeric",
+            year: "numeric"
+        });
+
+        speak("Today's date is " + date);
+
+    // GOOGLE SEARCH
+    } else if (
+        message.includes("what is") ||
+        message.includes("who is") ||
+        message.includes("what are")
+    ) {
+        window.open(
+            `https://www.google.com/search?q=${encodeURIComponent(message)}`,
+            "_blank"
+        );
+
+        speak("This is what I found on the internet regarding " + message);
+
+    // DEFAULT COMMAND
     } else {
-        window.open(`https://www.google.com/search?q=${message.replace(/ /g,"+")}`,"_blank");
-        const finalText = "I found some information for "+ message + "on Google";
-        speak(finalText);
+        window.open(
+            `https://www.google.com/search?q=${encodeURIComponent(message)}`,
+            "_blank"
+        );
+
+        speak("I found some information on Google regarding " + message);
     }
 }
